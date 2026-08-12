@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard</title>
+    <!-- Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body{
+margin:0;
+padding:0;
+font-family: 'Poppins', sans-serif;
+
+/* 🌿 NEW BACKGROUND */
+background: 
+linear-gradient(rgba(15, 32, 39, 0.7), rgba(44, 119, 68, 0.7)),
+url("../static/images/grass.jpg");
+
+background-size: cover;
+background-position: center;
+}
+        
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 50px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .card {
+height:120px;
+width:150px;
+background: rgba(255, 255, 255, 0.15);
+backdrop-filter: blur(12px);
+border-radius:20px;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+font-weight:bold;
+color:white;
+box-shadow:0 8px 32px rgba(0,0,0,0.2);
+cursor:pointer;
+text-decoration:none;
+font-size:16px;
+margin:15px;
+transition:0.3s ease;
+}
+
+            
+
+        .card i {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #d4ffb2;
+        }
+
+        .card:hover {
+         transform: translateY(-10px) scale(1.05);
+         box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+}
+        a{
+text-decoration: none;
+color: inherit;
+}
+/* Glow hover effects for dashboard cards */
+
+.card{
+font-size: 30px;
+    color: #ffffff;  /* pure white for contrast */
+    margin-bottom: 10px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.6);
+}
+
+/* Crop Info */
+.card.crop:hover{
+box-shadow:0 0 20px #8D6E63;
+transform:scale(1.05);
+}
+
+/* Irrigation */
+.card.irrigation:hover{
+box-shadow:0 0 20px #4FC3F7;
+transform:scale(1.05);
+}
+
+/* Workers */
+.card.workers:hover{
+box-shadow:0 0 20px #BA68C8;
+transform:scale(1.05);
+}
+
+/* Settings */
+.card.settings:hover{
+box-shadow:0 0 20px #F06292;
+transform:scale(1.05);
+}
+
+/* Audio Guide */
+.card.audio:hover{
+box-shadow:0 0 20px #4DB6AC;
+transform:scale(1.05);
+}
+
+/* Language */
+.card.language:hover{
+box-shadow:0 0 20px #FFD54F;
+transform:scale(1.05);
+}
+
+/* Weather */
+.card.weather:hover{
+box-shadow:0 0 20px #64B5F6;
+transform:scale(1.05);
+}
+
+/* Irrigation Advice */
+.card.advice:hover{
+box-shadow:0 0 20px #81C784;
+transform:scale(1.05);
+}
+.card.register:hover{
+box-shadow:0 0 20px #FF8A65;
+transform:scale(1.05);
+}
+.card.clicked {
+    box-shadow: 0 0 25px rgba(46, 125, 50, 1);
+    transform: scale(1.05);
+}
+/* Floating leaves animation */
+
+.leaves{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.leaves span{
+position:absolute;
+display:block;
+width:25px;
+height:25px;
+background:#4caf50;
+opacity:0.7;
+border-radius:50% 0;
+animation:animateLeaves 12s linear infinite;
+transition:transform 0.3s ease;
+cursor:pointer;
+}
+
+.leaves span:hover{
+transform:scale(1.8) rotate(45deg);
+background:#81c784;
+}
+
+.leaves span:nth-child(1){
+left:10%;
+animation-delay:0s;
+}
+
+.leaves span:nth-child(2){
+left:30%;
+animation-delay:2s;
+}
+
+.leaves span:nth-child(3){
+left:50%;
+animation-delay:4s;
+}
+
+.leaves span:nth-child(4){
+left:70%;
+animation-delay:6s;
+}
+
+.leaves span:nth-child(5){
+left:90%;
+animation-delay:8s;
+}
+
+@keyframes animateLeaves{
+0%{
+transform:translateY(-10px) rotate(0deg);
+}
+
+100%{
+transform:translateY(100vh) rotate(360deg);
+}
+}
+.dashboard-title{
+text-align:center;
+font-size:38px;
+color:#1b5e20;
+margin-top:40px;
+margin-bottom:30px;
+letter-spacing:2px;
+text-shadow:0 0 10px rgba(255,255,255,0.7);
+animation:titleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleGlow{
+from{
+text-shadow:0 0 10px rgba(255,255,255,0.6);
+}
+to{
+text-shadow:0 0 25px rgba(255,255,255,1),
+0 0 35px rgba(144,238,144,0.9);
+}
+}
+.card:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 20px rgba(46, 125, 50, 0.8);
+}
+
+.card:focus,
+.card:visited {
+    outline: none;
+}
+
+.card {
+    transition: 0.2s ease;
+}
+
+    </style>
+</head>
+<body>
+    <div id="reminderBox" style="
+    display:none;
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:#2e7d32;
+    color:white;
+    padding:15px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,0.3);
+    width:250px;
+">
+    <p>🌿 <b>Reminder</b></p>
+    <p>Check irrigation and workers today.</p>
+
+    <a href="/reminder_settings" style="color:#fff; text-decoration:underline;">
+        ⚙ Settings
+    </a>
+
+    <br><br>
+
+    <button onclick="closeReminder()" style="
+        background:#fff;
+        color:#2e7d32;
+        border:none;
+        padding:5px 10px;
+        border-radius:5px;
+        cursor:pointer;
+    ">
+        Close
+    </button>
+</div>
+    
+    <div class="leaves">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+    <div style="position:absolute; top:20px; right:20px;">
+<a href="/">
+<button style="background:#1b5e20;color:white;padding:10px 15px;border:none;border-radius:6px;cursor:pointer;">
+Logout
+</button>
+</a>
+</div>
+
+<h1 class="dashboard-title">
+🌾 Smart Farmer Dashboard
+</h1>
+
+    <div class="container">
+        <a href="/crop_info" class="card crop">
+            <i class="fas fa-seedling"></i>
+            Crop Info
+        </a>
+        <a href="/irrigation" class="card irrigation">
+            <i class="fas fa-tint"></i>
+            Irrigation
+        </a>
+        <a href="/workers" class="card workers">
+            <i class="fas fa-users"></i>
+            Workers
+        </a>
+        <a href="/settings" class="card settings">
+            <i class="fas fa-cogs"></i>
+            Settings
+        </a>
+        <a href="/register_worker" class="card register">
+            <i class="fas fa-user-plus"></i>
+            Register Worker
+        </a>
+        <a href="/audio_guide" class="card audio">
+            <i class="fas fa-volume-up"></i>
+            Audio Guide
+        </a>
+        <a href="/language" class="card language">
+            <i class="fas fa-language"></i>
+            Language
+        </a>
+<a href="/tools" class="card">
+    <i class="fas fa-tools"></i>
+    <div>Tools</div>
+</a>
+
+<a href="/weather" class="card weather">
+    <i class="fa-solid fa-cloud-sun"></i>
+    <div>Weather</div>
+</a>
+
+<a href="/irrigation_advice" class="card advice">
+    <i class="fa-solid fa-droplet"></i>
+    <div>Irrigation Advice</div>
+</a>
+
+<a href="/soil_info">
+    <div class="card">🌱 Soil Checker</div>
+</a>
+</div>
+
+<script>
+window.onload = function() {
+    let reminderEnabled = localStorage.getItem("reminderEnabled");
+
+    if (reminderEnabled === "true") {
+        let today = new Date().toDateString();
+        let lastShown = localStorage.getItem("lastReminder");
+
+        if (lastShown !== today) {
+            document.getElementById("reminderBox").style.display = "block";
+            localStorage.setItem("lastReminder", today);
+        }
+    }
+}
+</script>
+<a href="/reminder_settings">
+    <button>⏰ Reminder Settings</button>
+</a>
+<audio id="alarmSound" src="{{ url_for('static', filename='sounds/alarm.wav') }}"></audio>
+<button onclick="playSound()">🔊 Test Alarm</button>
+
+<script>
+function playSound() {
+    let sound = document.getElementById("alarmSound");
+    sound.play();
+}
+</script>
+
+<audio id="alarmSound" src="{{ url_for('static', filename='sounds/alarm.wav') }}"></audio>
+<button onclick="showReminder()">🔔 Show Reminder</button>
+<script>
+function showReminder() {
+    document.getElementById("reminderBox").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>

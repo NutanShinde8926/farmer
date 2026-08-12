@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reminder Settings</title>
+</head>
+<body style="text-align:center; font-family:Arial;">
+
+<h2>⏰ Reminder Settings</h2>
+
+<p>Turn reminder ON or OFF</p>
+
+<button onclick="enableReminder()">✅ Enable Reminder</button>
+<button onclick="disableReminder()">❌ Disable Reminder</button>
+
+<br><br>
+
+<a href="/home">
+    <button>⬅ Back to Dashboard</button>
+</a>
+
+<script>
+function enableReminder() {
+    localStorage.setItem("reminderEnabled", "true");
+    alert("Reminder Enabled ✅");
+}
+
+function disableReminder() {
+    localStorage.setItem("reminderEnabled", "false");
+    alert("Reminder Disabled ❌");
+}
+</script>
+
+</body>
+</html>

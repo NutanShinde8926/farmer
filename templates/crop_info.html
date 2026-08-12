@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Crop Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: #8B4513; /* chocolate brown title */
+            margin-top: 30px;
+        }
+
+        .back-btn {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .back-btn button {
+            padding: 10px 20px;
+            background-color: #8B4513; /* chocolate brown button */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .crop-card {
+            background-color: #fdf5e6; /* light cream/soil tone */
+            border: 2px solid #8B4513; /* chocolate brown border */
+            border-radius: 10px;
+            padding: 20px;
+            width: 250px;
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .crop-card h3 {
+            color: #8B4513; /* card title */
+            margin-top: 10px;
+        }
+
+        .crop-card ul {
+            padding-left: 20px;
+        }
+
+        .crop-card img {
+            width: 40px;
+            height: 40px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .crop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px #D2B48C; /* light soil glow */
+        }
+
+        .tooltip {
+            display: none;
+            background-color: #fff3f3;
+            border: 1px solid #8B4513;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .crop-card:hover .tooltip {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Crop Information</h2>
+
+    <div class="back-btn">
+        <a href="/home"><button>← Back to Dashboard</button></a>
+    </div>
+
+    <div class="cards-container">
+
+        <!-- Wheat -->
+        <div class="crop-card">
+            <h3>Wheat</h3>
+            <img src="{{ url_for('static', filename='images/wheat.jpg') }}" width="200"
+            <ul>
+                <li>Watering: Every 3 days</li>
+                <li>Notes: Keep soil moist</li>
+            </ul>
+            <div class="tooltip">
+                Wheat requires regular watering. Ensure soil is kept moist but not waterlogged. Best growth in cool, dry climate.
+            </div>
+        </div>
+
+        <!-- Rice -->
+        <div class="crop-card">
+            <h3>Rice</h3>
+            <img src="{{ url_for('static', filename='images/rice.jpg') }}" width="200"
+            <ul>
+                <li>Watering: Every 2 days</li>
+                <li>Notes: Flooded fields preferred</li>
+            </ul>
+            <div class="tooltip">
+                Rice needs plenty of water. Maintain flooded fields during most of its growing period. Ideal for wet regions.
+            </div>
+        </div>
+
+        <!-- Sugarcane -->
+        <div class="crop-card">
+            <h3>Sugarcane</h3>
+            <img src="{{ url_for('static', filename='images/sugarcane.jpg') }}" width="200"
+            <ul>
+                <li>Watering: Every 3 days</li>
+                <li>Notes: High water requirement</li>
+            </ul>
+            <div class="tooltip">
+                Sugarcane is water-intensive. Ensure consistent watering, especially in dry seasons. Well-drained soil is preferred.
+            </div>
+        </div>
+
+        <!-- Tomato -->
+        <div class="crop-card">
+            <h3>Tomato</h3>
+             <img src="{{ url_for('static', filename='images/tomato.jpg') }}" width="200"
+            <ul>
+                <li>Watering: Every 2 days</li>
+                <li>Notes: Avoid wetting leaves</li>
+            </ul>
+            <div class="tooltip">
+                Tomato plants need regular watering but avoid wetting foliage to prevent disease. Ideal in warm climates.
+            </div>
+        </div>
+
+        <!-- Onion -->
+        <div class="crop-card">
+            <h3>Onion</h3>
+            <img src="{{ url_for('static', filename='images/onion.jpg') }}" width="200"
+            <ul>
+                <li>Watering: Every 4 days</li>
+                <li>Notes: Keep soil loose</li>
+            </ul>
+            <div class="tooltip">
+                Onions need moderate watering. Keep soil loose for bulb development. Avoid overwatering to prevent rot.
+            </div>
+        </div>
+
+        <!-- Optional extra crop -->
+        <div class="crop-card">
+            <h3>Maize</h3>
+             <img src="{{ url_for('static', filename='images/maize.jpg') }}" width="200"
+            <ul>
+                <li>Watering: Every 3 days</li>
+                <li>Notes: Ensure good sunlight</li>
+            </ul>
+            <div class="tooltip">
+                Maize grows best in sunny areas with moderate watering. Keep soil moist for optimal growth.
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
+            

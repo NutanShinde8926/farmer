@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Irrigation Advice</title>
+
+<style>
+
+body{
+font-family: Arial;
+background: linear-gradient(135deg,#2e7d32,#81c784);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.advice-box{
+background:white;
+padding:40px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+width:320px;
+}
+
+h1{
+color:#2e7d32;
+}
+
+label{
+font-weight:bold;
+}
+
+select{
+padding:10px;
+width:100%;
+border-radius:8px;
+margin-top:10px;
+margin-bottom:20px;
+}
+
+button{
+background:#2e7d32;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+}
+
+p{
+font-size:16px;
+margin:10px 0;
+}
+
+a{
+text-decoration:none;
+color:white;
+background:#2e7d32;
+padding:10px 20px;
+border-radius:8px;
+display:inline-block;
+margin-top:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="advice-box">
+
+<h1>Irrigation Advice</h1>
+
+<form method="POST">
+
+<label>Select Crop</label><br><br>
+
+<select name="crop">
+<option value="rice">Rice</option>
+<option value="wheat">Wheat</option>
+<option value="maize">Maize</option>
+<option value="cotton">Cotton</option>
+</select>
+
+<br><br>
+
+<button type="submit">Get Advice</button>
+
+</form>
+
+<br>
+
+{% if advice %}
+<p>{{ advice }}</p>
+{% endif %}
+
+<a href="/home">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

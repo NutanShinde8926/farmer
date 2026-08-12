@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<title>Settings</title><style>
+
+body{
+font-family: Arial, sans-serif;
+background-color:#fff8f5;
+margin:0;
+padding:0;
+text-align:center;
+}
+
+h2{
+color:maroon;
+margin-top:30px;
+}
+
+.settings-container{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+margin-top:40px;
+padding:20px;
+}
+
+.setting-card{
+background:#fdf0f0;
+border:2px solid maroon;
+border-radius:10px;
+width:220px;
+padding:25px;
+cursor:pointer;
+transition:transform 0.3s, box-shadow 0.3s;
+}
+
+.setting-card:hover{
+transform:translateY(-5px);
+box-shadow:0 0 15px rgba(128,0,0,0.6);
+}
+
+.setting-card h3{
+color:maroon;
+margin-bottom:10px;
+}
+
+.setting-card p{
+font-size:14px;
+color:#333;
+}
+
+.back-btn{
+margin-top:30px;
+}
+
+.back-btn button{
+padding:12px 20px;
+background:maroon;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:16px;
+}
+
+.back-btn button:hover{
+opacity:0.9;
+}
+
+</style></head><body><h2>Settings</h2><div class="settings-container"><div class="setting-card">
+<h3>Profile</h3>
+<p>View and edit your profile information</p>
+</div><div class="setting-card">
+<h3>Password</h3>
+<p>Change your account password</p>
+</div><div class="setting-card">
+<h3>Security</h3>
+<p>Manage login security options</p>
+</div><div class="setting-card">
+<h3>Notifications</h3>
+<p>Control alerts and updates</p>
+</div><div class="setting-card">
+<h3>Privacy</h3>
+<p>Manage privacy preferences</p>
+</div><div class="setting-card">
+<h3>Help</h3>
+<p>Get help and support</p>
+</div><div class="setting-card" onclick="window.location.href='/audio_guide'">
+<h3>Audio Guide</h3>
+<p>Listen to guidance about using this app</p>
+</div></div><div class="back-btn">
+<a href="/home">
+<button>Back to Dashboard</button>
+</a>
+</div></body>
+</html>

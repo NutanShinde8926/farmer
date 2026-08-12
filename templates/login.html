@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8">
+<title>Smart Farmer Assistant - Login</title><style>
+
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial, sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    /* smoother farming background */
+    background: linear-gradient(135deg,#a8e6cf,#56ab2f);
+}
+
+.login-box{
+    background: rgba(255,255,255,0.25);
+    padding:40px;
+    border-radius:18px;
+    width:340px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    backdrop-filter: blur(12px);
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+h1{
+    color:#1b5e20;
+    margin-bottom:5px;
+}
+
+h3{
+    color:#2e7d32;
+    margin-bottom:25px;
+    font-weight: normal;
+}
+
+input{
+    width:90%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:10px;
+    font-size:14px;
+    outline:none;
+}
+
+input:focus{
+    box-shadow:0 0 8px rgba(46,125,50,0.5);
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#1b5e20;
+    color:white;
+    border:none;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0d3d12;
+    transform: scale(1.03);
+}
+
+.footer{
+    margin-top:20px;
+    font-size:12px;
+    color:#444;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    50% { transform: translateX(8px); }
+    75% { transform: translateX(-8px); }
+    100% { transform: translateX(0); }
+}
+
+.shake {
+    animation: shake 0.3s;
+    border: 2px solid red;
+}
+</style>
+</head><body><div class="login-box"><h1>🌱 Smart Farmer Assistant</h1>
+<h3>Login to your account</h3><form method="POST"><input type="text" name="username" placeholder="Enter Username" required><div style="position:relative;">
+    <input type="password" id="password" name="password" placeholder="Enter Password" required style="width:90%;">
+    <span onclick="togglePassword()" style="position:absolute; right:30px; top:12px; cursor:pointer;">
+        👁️
+    </span>
+</div><button type="submit">Login</button>
+
+</form><div class="footer">
+Helping farmers manage crops and irrigation
+</div></div>
+<script>
+function togglePassword() {
+    let pass = document.getElementById("password");
+
+    if (pass.type === "password") {
+        pass.type = "text";
+    } else {
+        pass.type = "password";
+    }
+}
+function shakeBox() {
+    let box = document.querySelector(".login-box");
+
+    box.classList.add("shake");
+
+    setTimeout(() => {
+        box.classList.remove("shake");
+    }, 300);
+}
+</script>
+</body>
+</html>

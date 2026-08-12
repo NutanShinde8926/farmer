@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Worker Profile</title>
+</head>
+<body>
+
+<h2>👨‍🌾 Worker Profile</h2>
+
+<p><b>Name:</b> {{ worker.name }}</p>
+<p><b>Department:</b> {{ worker.department }}</p>
+<p><b>Salary:</b> {{ worker.salary }}</p>
+<p><b>Experience:</b> {{ worker.experience }}</p>
+
+<br>
+<form action="/hire/{{ worker.name }}" method="POST">
+    <button type="submit" style="background:green;color:white;padding:10px;border:none;border-radius:5px;">
+        🤝 Hire Worker
+    </button>
+</form>
+<hr>
+
+<h3>📜 Work History</h3>
+
+<ul>
+    <li>Worked in field irrigation</li>
+    <li>Assisted in harvesting crops</li>
+    <li>Maintained farming tools</li>
+</ul>
+
+<!-- Hire Button -->
+<a href="/hire/{{ worker.name }}">
+    <button>🤝 Hire Worker</button>
+</a>
+
+<br><br>
+
+<a href="/workers">
+    <button>⬅ Back to Workers</button>
+</a>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Language Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8f5;
+            margin: 0;
+            padding: 0;
+        }
+        h2 {
+            text-align: center;
+            color: maroon;
+            margin-top: 30px;
+        }
+        .back-btn {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        .back-btn button {
+            padding: 10px 20px;
+            background-color: maroon;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .language-options {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 30px;
+        }
+        .language-options button {
+            padding: 15px 25px;
+            background-color: #8b0000; /* slightly lighter maroon */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .message {
+            text-align: center;
+            color: green;
+            font-weight: bold;
+            margin-top: 30px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Select App Language</h2>
+
+    <div class="back-btn">
+        <a href="/home"><button>← Back to Dashboard</button></a>
+    </div>
+
+    <div class="language-options">
+        <button onclick="setLanguage('English')">English</button>
+        <button onclick="setLanguage('Marathi')">Marathi</button>
+        <button onclick="setLanguage('Hindi')">Hindi</button>
+    </div>
+
+    <!-- Message area -->
+    <div id="message" class="message"></div>
+
+    <script>
+        function setLanguage(lang) {
+            var messageDiv = document.getElementById('message');
+            messageDiv.textContent = "Language changed to " + lang;
+            messageDiv.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>

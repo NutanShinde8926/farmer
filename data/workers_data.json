@@ -1,0 +1,116 @@
+[
+    {
+        "name": "Ravi Kumar",
+        "role": "harvesting",
+        "salary": "5000",
+        "status": "Available"
+    },
+    {
+        "name": "Ravi Kumar",
+        "role": "irrigation",
+        "salary": "3000",
+        "status": "Available"
+    },
+    {
+        "name": "Rohit Shinde",
+        "role": "harvesting",
+        "salary": "2000",
+        "status": "Hired"
+    },
+    {
+        "name": "Rohit Shinde",
+        "role": "harvesting",
+        "salary": "2000",
+        "status": "Hired"
+    },
+    {
+        "name": "nitin ",
+        "role": "harvesting",
+        "salary": "7000",
+        "status": "Available"
+    },
+    {
+        "name": "nutan",
+        "role": "irrigation",
+        "salary": "5000",
+        "status": "Available"
+    },
+    {
+        "name": "patil",
+        "role": "harvesting",
+        "salary": "1000",
+        "status": "Available"
+    },
+    {
+        "name": "sita",
+        "role": "harvesting",
+        "salary": "3000",
+        "status": "Available"
+    },
+    {
+        "name": "Ravi Kumar",
+        "role": "harvesting",
+        "salary": "1500",
+        "status": "Hired"
+    },
+    {
+        "name": "reshma",
+        "role": "harvesting",
+        "salary": "2500",
+        "status": "Available"
+    },
+    {
+        "name": "Ravi Kumar",
+        "role": "management",
+        "salary": "1000",
+        "status": "Available"
+    },
+    {
+        "name": "Ravi Kumar",
+        "role": "planting seeds",
+        "salary": "1000",
+        "status": "Available"
+    },
+    {
+        "name": "Ravi Kumar",
+        "role": "tending to livestock",
+        "salary": "7000",
+        "status": "Available"
+    },
+    {
+        "name": "darshan",
+        "role": "any farming related wok",
+        "salary": "2000 to 5000",
+        "status": "Available"
+    },
+    {
+        "name": "darshan",
+        "role": "any work",
+        "salary": "2000 ",
+        "status": "Available"
+    },
+    {
+        "name": "darshan",
+        "role": "irrigation",
+        "salary": "2000 ",
+        "status": "Available"
+    },
+    {
+        "name": "Ravi Kumar",
+        "role": "management",
+        "salary": "1500",
+        "status": "Available"
+    },
+    {
+        "name": "Ravi Kumar",
+        "role": "irrigation",
+        "salary": "1500",
+        "status": "Available"
+    },
+    {
+        "name": "Ravi Kumar",
+        "role": "irrigation",
+        "salary": "1500",
+        "status": "Available"
+    }
+]

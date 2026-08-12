@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Farming Tools</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#e8f5e9,#c8e6c9);
+    text-align:center;
+}
+
+h1{
+    color:#1b5e20;
+    margin-top:30px;
+}
+
+.container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+    padding:40px;
+}
+
+.card{
+    width:200px;
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.2);
+    transition:0.3s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 20px rgba(46,125,50,0.4);
+}
+
+.icon{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.title{
+    font-weight:bold;
+    color:#2e7d32;
+    font-size:18px;
+}
+
+.desc{
+    font-size:14px;
+    color:#555;
+    margin-top:5px;
+}
+
+.rent-btn{
+    margin-top:10px;
+    padding:6px 10px;
+    background:#2e7d32;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.back{
+    margin:20px;
+}
+
+.back a{
+    text-decoration:none;
+    background:#2e7d32;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+}
+
+/* Popup */
+#rentBox{
+    display:none;
+    position:fixed;
+    top:20%;
+    left:50%;
+    transform:translateX(-50%);
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 0 20px rgba(0,0,0,0.3);
+    width:300px;
+    z-index:999;
+}
+
+#rentBox input{
+    width:90%;
+    margin:8px 0;
+    padding:8px;
+}
+
+#rentBox button{
+    margin-top:10px;
+    padding:8px 12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.confirm{
+    background:#2e7d32;
+    color:white;
+}
+
+.close{
+    background:#999;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🌾 Farming Equipment Tools</h1>
+
+<div class="container">
+
+    <div class="card">
+        <div class="icon">🚜</div>
+        <div class="title">Tractor</div>
+        <div class="desc">Used for ploughing and heavy farm work</div>
+        <button class="rent-btn" onclick="openRent('Tractor',2000)">Rent</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">💧</div>
+        <div class="title">Sprayer</div>
+        <div class="desc">Used to spray pesticides and fertilizers</div>
+        <button class="rent-btn" onclick="openRent('Sprayer',200)">Rent</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🪓</div>
+        <div class="title">Hoe (Khurpi)</div>
+        <div class="desc">Used for removing weeds</div>
+        <button class="rent-btn" onclick="openRent('Hoe',50)">Rent</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🧺</div>
+        <div class="title">Seed Drill</div>
+        <div class="desc">Used for sowing seeds</div>
+        <button class="rent-btn" onclick="openRent('Seed Drill',800)">Rent</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">⛏️</div>
+        <div class="title">Shovel</div>
+        <div class="desc">Used for digging soil</div>
+        <button class="rent-btn" onclick="openRent('Shovel',30)">Rent</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">💦</div>
+        <div class="title">Water Pump</div>
+        <div class="desc">Used for irrigation</div>
+        <button class="rent-btn" onclick="openRent('Water Pump',400)">Rent</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🌾</div>
+        <div class="title">Harvester</div>
+        <div class="desc">Used for cutting crops</div>
+        <button class="rent-btn" onclick="openRent('Harvester',3000)">Rent</button>
+    </div>
+
+    <div class="card">
+        <div class="icon">🐄</div>
+        <div class="title">Plough</div>
+        <div class="desc">Used for soil preparation</div>
+        <button class="rent-btn" onclick="openRent('Plough',500)">Rent</button>
+    </div>
+
+</div>
+
+<div class="back">
+    <a href="/home">⬅ Back to Dashboard</a>
+</div>
+
+<!-- RENT POPUP -->
+<div id="rentBox">
+    <h3>🚜 Rent Tool</h3>
+
+    <p id="toolName"></p>
+    <p id="toolPrice"></p>
+
+    <input type="text" id="name" placeholder="Your Name">
+    <input type="text" id="phone" placeholder="Phone Number">
+    <input type="number" id="days" placeholder="Days">
+
+    <button class="confirm" onclick="confirmRent()">Confirm</button>
+    <button class="close" onclick="closeBox()">Close</button>
+</div>
+
+<script>
+
+let currentTool = "";
+let currentPrice = 0;
+
+function openRent(tool, price){
+    currentTool = tool;
+    currentPrice = price;
+
+    document.getElementById("toolName").innerText = "Tool: " + tool;
+    document.getElementById("toolPrice").innerText = "Price: ₹" + price + " / day";
+
+    document.getElementById("rentBox").style.display = "block";
+}
+
+function closeBox(){
+    document.getElementById("rentBox").style.display = "none";
+}
+
+function confirmRent(){
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let days = document.getElementById("days").value;
+
+    let total = currentPrice * days;
+
+    alert(
+        "✅ Booking Confirmed!\n\n" +
+        "Tool: " + currentTool + "\n" +
+        "Name: " + name + "\n" +
+        "Phone: " + phone + "\n" +
+        "Days: " + days + "\n" +
+        "Total Price: ₹" + total
+    );
+
+    closeBox();
+}
+
+</script>
+
+</body>
+</html>

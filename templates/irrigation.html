@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Irrigation Information</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff8f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: maroon;
+            margin-top: 30px;
+        }
+
+        .back-btn {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .back-btn button {
+            padding: 10px 20px;
+            background-color: maroon;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .cards-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .irrigation-card {
+            background-color: #fdf0f0;
+            border: 2px solid #8b0000;
+            border-radius: 10px;
+            padding: 20px;
+            width: 250px;
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .irrigation-card h3 {
+            color: maroon;
+            margin-top: 10px;
+        }
+
+        .irrigation-card ul {
+            padding-left: 20px;
+        }
+
+        .irrigation-card img {
+            width: 40px;
+            height: 40px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .irrigation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        .tooltip {
+            display: none;
+            background-color: #fff3f3;
+            border: 1px solid maroon;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .irrigation-card:hover .tooltip {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Irrigation Methods</h2>
+
+    <div class="back-btn">
+        <a href="/home"><button>← Back to Dashboard</button></a>
+    </div>
+
+    <div class="cards-container">
+
+        <!-- Drip Irrigation -->
+        <div class="irrigation-card">
+            <h3>Drip Irrigation</h3>
+            <img src="{{ url_for('static', filename='images/drip.jpg') }}" width="200">
+            <ul>
+                <li>Delivers water directly to roots</li>
+                <li>Reduces water wastage</li>
+                <li>Ideal for vegetables, orchards, vineyards</li>
+            </ul>
+            <div class="tooltip">
+                Drip irrigation provides water slowly and directly to plant roots. Best for crops that require constant moisture. Saves water and labor.
+            </div>
+        </div>
+
+        <!-- Sprinkler Irrigation -->
+        <div class="irrigation-card">
+            <h3>Sprinkler Irrigation</h3>
+            <img src="{{ url_for('static', filename='images/sprinkler.jpg') }}" width="200">
+            <ul>
+                <li>Sprays water over crops</li>
+                <li>Simulates rainfall</li>
+                <li>Used for cereals, lawns, gardens</li>
+            </ul>
+            <div class="tooltip">
+                Sprinkler irrigation distributes water through pipes and sprays it across crops like rain. Suitable for uneven terrain and light soils.
+            </div>
+        </div>
+
+        <!-- Surface Flow Irrigation -->
+        <div class="irrigation-card">
+            <h3>Surface Flow irrigation</h3>
+            <img src="{{ url_for('static', filename='images/surface.jpg') }}" width="200">
+            <ul>
+                <li>Water flows over the field surface</li>
+                <li>Simple and low cost</li>
+                <li>Used for rice, wheat, sugarcane</li>
+            </ul>
+            <div class="tooltip">
+                Surface irrigation involves water moving across the soil by gravity. Requires leveled fields. Easy and traditional method for many crops.
+            </div>
+        </div>
+
+        <!-- Manual Irrigation -->
+        <div class="irrigation-card">
+            <h3>Manual Irrigation</h3>
+            <img src="{{ url_for('static', filename='images/manual.jpg') }}" width="200">
+            <ul>
+                <li>Watering by hand</li>
+                <li>Flexible, no equipment</li>
+                <li>Used for small farms, pots, home gardens</li>
+            </ul>
+            <div class="tooltip">
+                Manual irrigation is done with watering cans or hoses. Ideal for small-scale farming or gardens where precision is needed.
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

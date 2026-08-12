@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Workers List</title>
+    <style>
+        body { font-family: Arial; background: #f0f8ff; padding: 20px; }
+        table { width: 80%; margin: auto; border-collapse: collapse; }
+        th, td { padding: 10px; border: 1px solid #aaa; text-align: center; }
+        th { background: #4caf50; color: white; }
+        tr:nth-child(even) { background: #e8f5e9; }
+        tr:hover { background: #c8e6c9; }
+        a { text-decoration: none; color: #4caf50; font-weight: bold; }
+        button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.view-btn {
+    background: #1976d2;
+    color: white;
+}
+
+.hire-btn {
+    background: #388e3c;
+    color: white;
+}
+    </style>
+</head>
+<body>
+    <h1 style="text-align:center;">Workers Dashboard</h1>
+    <p style="text-align:center;"><a href="/register_worker">Register New Worker</a></p>
+    <table>
+    <tr>
+        <th>👨‍🌾 Name</th>
+<th>🌾 Department</th>
+<th>💰 Salary</th>
+<th>⏳ Experience</th>
+<th>⚙️ Actions</th>
+    </tr>
+
+    {% for worker in workers %}
+    <tr>
+    <td>
+        <a href="/worker_profile/{{ loop.index0 }}">
+            {{ worker.name }}
+        </a>
+    </td>
+
+    <td>{{ worker.department }}</td>
+    <td>{{ worker.salary }}</td>
+    <td>{{ worker.experience }}</td>
+
+    <td>
+        <a href="/worker_profile/{{ loop.index0 }}">
+            <button class="view-btn">👤 View Profile</button>
+        </a>
+
+        <button class="hire-btn" onclick="hireWorker('{{ worker.name }}')">
+            🤝 Hire
+        </button>
+    </td>
+</tr>
+    {% endfor %}
+</table>
+<a href="/home">
+    <button>⬅ Back to Dashboard</button>
+</a>
+<script>
+function hireWorker(name) {
+    alert("✅ Hire request sent to " + name);
+}
+</script>   
+</body>
+</html>

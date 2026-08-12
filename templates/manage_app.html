@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Manage App Settings</title>
+    <style>
+        body { font-family: Arial; background-color: #f0f2f5; margin:0; padding:20px; }
+        .box1 { background-color: #fff; padding:25px; border-radius:12px; box-shadow:0 4px 8px rgba(0,0,0,0.1); max-width:400px; margin:30px auto;}
+        h2 { color:#333; }
+        label { display:block; margin:10px 0; }
+        input[type=checkbox] { margin-right:10px; }
+        button { padding:10px 15px; background-color:#198754; color:#fff; border:none; border-radius:6px; cursor:pointer; font-weight:500; }
+        button:hover { background-color:#145c3b; }
+        .back-btn { display:inline-block; margin-top:15px; text-decoration:none; color:#198754; }
+    </style>
+</head>
+<body>
+    <div class="box1">
+        <h2>Manage App Settings</h2>
+        <form method="POST" action="/manage_app">
+            <label><input type="checkbox" name="dark_mode"> Enable Dark Mode</label>
+            <label><input type="checkbox" name="auto_updates"> Auto Updates</label>
+            <label><input type="checkbox" name="analytics"> Allow Analytics</label>
+            <button type="submit">Save Settings</button>
+        </form>
+        <a href="/settings" class="back-btn">← Back to Settings</a>
+    </div>
+</body>
+</html>
